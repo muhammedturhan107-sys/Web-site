@@ -1,0 +1,5 @@
+[
+  {"name":"VIP","desc":"WexusSMP VIP rütbesi ve özel ayrıcalıklar.","money":5000,"crystal":0,"command":"lp user %oyuncu% parent set vip"},
+  {"name":"Elmas Paketi","desc":"64 adet elmas.","money":500,"crystal":0,"command":"give %oyuncu% diamond 64"},
+  {"name":"Özel Kılıç","desc":"Kristalle alınabilen özel kılıç.","money":0,"crystal":10,"command":"give %oyuncu% diamond_sword 1"}
+]
