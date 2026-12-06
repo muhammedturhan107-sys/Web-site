@@ -14,9 +14,3 @@ services:
         value: wexussmp.mangoohost.live
       - key: SERVER_NAME
         value: WexusSMP
-      - key: DATA_DIR
-        value: /var/data
-    disk:
-      name: wexus-store-data
-      mountPath: /var/data
-      sizeGB: 1
