@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: wexus-magaza
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: API_KEY
+        sync: false
+      - key: SERVER_IP
+        value: wexussmp.mangoohost.live
+      - key: SERVER_NAME
+        value: WexusSMP
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: wexus-store-data
+      mountPath: /var/data
+      sizeGB: 1
