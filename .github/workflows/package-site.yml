@@ -1,0 +1,29 @@
+name: Package account-integrated site
+on:
+  push:
+    branches:
+      - account-integration
+    paths:
+      - site-archive.b64
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: account-integration
+      - name: Restore ZIP archive
+        run: |
+          base64 -d site-archive.b64 > slime-magaza-site.zip
+          unzip -t slime-magaza-site.zip
+          rm site-archive.b64
+      - name: Commit updated site archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add slime-magaza-site.zip site-archive.b64
+          git commit -m "Update SlimeMC site with account system"
+          git push origin account-integration
